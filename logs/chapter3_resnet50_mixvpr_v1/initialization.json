@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "arm_base": 9435972,
+    "arm_a": 10048838,
+    "arm_ab": 12148806,
+    "arm_abc": 12411078
+  },
+  "max_difference_from_base": {
+    "arm_base": 0.0,
+    "arm_a": 0.0,
+    "arm_ab": 0.0,
+    "arm_abc": 0.0
+  },
+  "common_initial_tensors_equal": true,
+  "BN_recompute_single_update": true,
+  "features": [
+    "256x80x80",
+    "512x40x40",
+    "1024x20x20"
+  ],
+  "slot_position": "after row_proj",
+  "hashes": false
+}

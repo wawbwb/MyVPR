@@ -1,0 +1,25 @@
+{
+  "trainable_parameters": {
+    "arm_b": 30951553,
+    "arm_bc_margin": 30951553
+  },
+  "modules": {
+    "arm_b": {
+      "A": 0,
+      "B": 1181376
+    },
+    "arm_bc_margin": {
+      "A": 0,
+      "B": 1181376
+    }
+  },
+  "zero_start_max_abs": {
+    "arm_b": 0.0,
+    "arm_bc_margin": 0.0
+  },
+  "baseline_DINO_SALAD_tensors_equal": true,
+  "all_common_parameters_equal": true,
+  "training_RNG_matches_baseline": true,
+  "B_BC_same_structure_and_initial_tensors": true,
+  "no_hashes": true
+}

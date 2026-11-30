@@ -1,0 +1,43 @@
+{
+  "arms": [
+    "arm_base",
+    "arm_a",
+    "arm_ab",
+    "arm_abc"
+  ],
+  "seed": 42,
+  "steps": 3000,
+  "warmup": 150,
+  "batch_places": 32,
+  "views": 4,
+  "full_batch": 128,
+  "microbatch": 8,
+  "train_size": 320,
+  "test_size": 320,
+  "dimension": 4096,
+  "precision": "torch.bfloat16",
+  "backbone": "ResNet50 IMAGENET1K_V1; train layer3 only; frozen stem/layer1/layer2 eval/no_grad",
+  "lr_backbone": 0.0001,
+  "wd_backbone": 0.0001,
+  "lr_head": 0.0003,
+  "wd_head": 0.001,
+  "clip": 1.0,
+  "rho_a": 0.25,
+  "rho_b": 0.15,
+  "rho_c": 0.15,
+  "B_independent_blocks": 2,
+  "MS_GPS": 50,
+  "ortho_weights": {
+    "arm_base": 0.0,
+    "arm_a": 0.0,
+    "arm_ab": 0.0,
+    "arm_abc": 0.05
+  },
+  "checkpoint": "trainable tail+head recompute; BN buffers restored after recompute; training batch stats used both passes",
+  "BN_microbatch": 8,
+  "margin_loss": false,
+  "anchor_loss": false,
+  "hashes": false,
+  "offline": true,
+  "baseline_scope": "Official architecture retrained under specified 3000-step protocol, not published paper/checkpoint scores"
+}

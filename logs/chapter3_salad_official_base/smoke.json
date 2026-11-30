@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "trials": [
+    {
+      "micro_images": 60,
+      "passed": true,
+      "health": [
+        {
+          "step": 1,
+          "loss": 1.777871012687683,
+          "positive_pairs": 720,
+          "negative_pairs": 50041,
+          "replay_max_abs": 0.0,
+          "trainable": 29770177,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.030029296875,
+            "dino.blocks.9": 0.045684814453125,
+            "dino.blocks.10": 0.129150390625,
+            "dino.blocks.11": 0.0146331787109375,
+            "norm": 0.0010276695247739553,
+            "salad": 0.012603759765625
+          }
+        },
+        {
+          "step": 2,
+          "loss": 1.6194446086883545,
+          "positive_pairs": 660,
+          "negative_pairs": 10488,
+          "replay_max_abs": 0.0,
+          "trainable": 29770177,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.031768798828125,
+            "dino.blocks.9": 0.030487060546875,
+            "dino.blocks.10": 0.041961669921875,
+            "dino.blocks.11": 0.022558894008398056,
+            "norm": 0.00519011914730072,
+            "salad": 0.025634765625
+          }
+        },
+        {
+          "step": 3,
+          "loss": 1.591120958328247,
+          "positive_pairs": 656,
+          "negative_pairs": 13075,
+          "replay_max_abs": 0.0,
+          "trainable": 29770177,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.1319580078125,
+            "dino.blocks.9": 0.08941650390625,
+            "dino.blocks.10": 0.104888916015625,
+            "dino.blocks.11": 0.04302978515625,
+            "norm": 0.002309946110472083,
+            "salad": 0.0306396484375
+          }
+        }
+      ],
+      "peak_allocated_MiB": 5010.1533203125,
+      "peak_reserved_MiB": 5290.0
+    }
+  ]
+}

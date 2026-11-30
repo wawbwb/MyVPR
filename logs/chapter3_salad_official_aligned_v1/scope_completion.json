@@ -1,0 +1,14 @@
+{
+  "trained": [
+    "base_aligned"
+  ],
+  "epochs": 4,
+  "steps": 4168,
+  "evaluation_sets": [
+    "pitts-test",
+    "msls-val",
+    "nordland-salad"
+  ],
+  "historical_weights_unchanged": true,
+  "no_extra_runs": true
+}

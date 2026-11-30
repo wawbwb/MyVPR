@@ -1,0 +1,40 @@
+{
+  "phase": "GSV pilot only",
+  "steps": 512,
+  "pilot_passed": false,
+  "formal_run": false,
+  "public_results_available": false,
+  "query_instances": 1536,
+  "paired": {
+    "a_vs_boq": {
+      "gained": 2,
+      "lost": 1
+    },
+    "b_vs_a": {
+      "gained": 0,
+      "lost": 0
+    },
+    "c_vs_ab": {
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "B_gradient": {
+    "retrieval_mean": 6.0842036667597884e-05,
+    "aux_mean": 0.001134143883562382,
+    "aux_to_retrieval_ratio": 18.640794189034487
+  },
+  "C": {
+    "keep_active_fraction": 0.4140625,
+    "safe_count": 1505,
+    "safe_mean_change": -0.0004211040430290754,
+    "safe_drop_gt0015": 429,
+    "easy_safe_drop_gt0015": 423
+  },
+  "audit": {
+    "old_files_unchanged": true,
+    "frozen_hash_equal": true,
+    "AB42_ABC42_AB_parameters_matched": true,
+    "query_margins_checked": true
+  }
+}

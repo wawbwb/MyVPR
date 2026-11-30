@@ -1,0 +1,20 @@
+{
+  "queries": 740,
+  "counts": [
+    676,
+    709,
+    718,
+    722
+  ],
+  "recall": [
+    91.35135135135135,
+    95.8108108108108,
+    97.02702702702702,
+    97.56756756756756
+  ],
+  "dimension": 8448,
+  "resolution": 322,
+  "protocol": {
+    "name": "Repository native MSLS validation25m"
+  }
+}

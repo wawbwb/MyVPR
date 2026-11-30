@@ -1,0 +1,7 @@
+{
+  "source": "/home/wt/.cache/torch/hub/facebookresearch_dinov2_main",
+  "weights": "/home/wt/.cache/torch/hub/checkpoints/dinov2_vitb14_pretrain.pth",
+  "provenance": "Original Meta dinov2_vitb14",
+  "offline": true,
+  "hashes": false
+}

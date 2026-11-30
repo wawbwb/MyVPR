@@ -1,0 +1,40 @@
+{
+  "config": {
+    "train_places": 4096,
+    "monitor_places": 128,
+    "steps": 1024,
+    "batch_places": 12,
+    "refresh": 256,
+    "active_places": 1024,
+    "patch_cap": 0.035,
+    "budget": 0.022,
+    "b_local": 0.02,
+    "anchor": 0.1,
+    "keep": 0.03,
+    "ema": 0.995,
+    "seed": 42113
+  },
+  "arms": {
+    "a42": [
+      "a",
+      42
+    ],
+    "ab42": [
+      "ab",
+      42
+    ],
+    "abc42": [
+      "abc",
+      42
+    ],
+    "abc43": [
+      "abc",
+      43
+    ],
+    "abc44": [
+      "abc",
+      44
+    ]
+  },
+  "code": "1184599569f75437a757d2dd0f5c1701decca04453d3a0217d91f452d7d61a1c"
+}

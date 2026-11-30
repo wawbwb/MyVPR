@@ -1,0 +1,36 @@
+{
+  "None": {
+    "direct_loss": 1.7706456184387207,
+    "cached_loss": 1.7706456139683724,
+    "relative_gradient_L2": 4.5620477236573434e-08,
+    "dropout_masks_exact": true,
+    "unequal_test_chunks": [
+      5,
+      3
+    ],
+    "positive_pairs": 24,
+    "negative_pairs": 32,
+    "replay_max_abs": 0.0,
+    "ms_loss": 1.7644531726837158,
+    "prototype_ortho": 0.1238488256931305,
+    "prototype_weight": 0.05,
+    "prototype_backward_calls": 1
+  },
+  "torch.bfloat16": {
+    "direct_loss": 1.7702438831329346,
+    "cached_loss": 1.7702438786625863,
+    "relative_gradient_L2": 0.0028608201499185563,
+    "dropout_masks_exact": true,
+    "unequal_test_chunks": [
+      5,
+      3
+    ],
+    "positive_pairs": 24,
+    "negative_pairs": 32,
+    "replay_max_abs": 0.0,
+    "ms_loss": 1.7640514373779297,
+    "prototype_ortho": 0.1238488256931305,
+    "prototype_weight": 0.05,
+    "prototype_backward_calls": 1
+  }
+}

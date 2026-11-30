@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "arm_v1ab_ci": 3842883,
+    "arm_v1ab_ortho002": 3822083
+  },
+  "components": {
+    "arm_v1ab_ci": {
+      "trainable_backbone": 0,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 20800
+    },
+    "arm_v1ab_ortho002": {
+      "trainable_backbone": 0,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 0
+    }
+  },
+  "common_parameters_equal": true,
+  "CA_original_formula_equivalence_error": 0.0,
+  "max_difference_from_base": {
+    "arm_v1ab_ci": 0.0,
+    "arm_v1ab_ortho002": 0.0
+  },
+  "C_step0_identity": true,
+  "v1_common_initial_tensors_equal": true,
+  "C1_C2_registered": false,
+  "ortho_reference_tests_passed": true,
+  "v4_CI_initialization_equal": true,
+  "no_CI_in_ortho002": true,
+  "explanation": "A/B/CAR zero residual starts and original flattening preserved; unchanged CLS; dropout .3"
+}

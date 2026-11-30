@@ -1,0 +1,21 @@
+{
+  "queries": 27592,
+  "counts": [
+    22063,
+    24813,
+    25665,
+    26321
+  ],
+  "recall": [
+    79.96158306755581,
+    89.92824006958539,
+    93.01609162075964,
+    95.39359234560743
+  ],
+  "dimension": 8448,
+  "resolution": 322,
+  "protocol": {
+    "name": "Historical Nordland27592 Summer gallery / Winter query",
+    "positive_rule": "Existing author-filename pseudo-UTM Euclidean radius25m (approximately +/-10 frames), unchanged"
+  }
+}

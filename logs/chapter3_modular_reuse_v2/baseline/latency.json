@@ -1,0 +1,7 @@
+{
+  "ms_mean": 27.993565216064454,
+  "ms_median": 26.93171215057373,
+  "precision": "fp32",
+  "batch": 1,
+  "repeats": 50
+}

@@ -1,0 +1,8 @@
+{
+  "ms_mean": 4.767223038673401,
+  "ms_median": 4.399616003036499,
+  "precision": "fp32",
+  "batch": 1,
+  "repeats": 50,
+  "caveat": "Shared GPU timing; includes complete frozen ResNet prefix, trainable layer3 and head"
+}

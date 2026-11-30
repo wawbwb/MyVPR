@@ -1,0 +1,48 @@
+{
+  "parameters": {
+    "arm_base": 1411009,
+    "arm_a": 2640707,
+    "arm_ab": 3822083,
+    "arm_abc": 5599235
+  },
+  "components": {
+    "arm_base": {
+      "trainable_backbone": 0,
+      "A": 0,
+      "B": 0,
+      "SALAD": 1411009,
+      "C": 0
+    },
+    "arm_a": {
+      "trainable_backbone": 0,
+      "A": 1229698,
+      "B": 0,
+      "SALAD": 1411009,
+      "C": 0
+    },
+    "arm_ab": {
+      "trainable_backbone": 0,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 0
+    },
+    "arm_abc": {
+      "trainable_backbone": 0,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 1777152
+    }
+  },
+  "common_parameters_equal": true,
+  "CA_original_formula_equivalence_error": 1.862645149230957e-09,
+  "max_difference_from_base": {
+    "arm_base": 0.0,
+    "arm_a": 0.0,
+    "arm_ab": 0.0,
+    "arm_abc": 0.009768295101821423
+  },
+  "C_step0_identity": false,
+  "explanation": "A/B are zero residuals; score-context starts zero; random token fusion changes C step0 readout"
+}

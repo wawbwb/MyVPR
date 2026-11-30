@@ -1,0 +1,8 @@
+{
+  "path": "/home/wt/.cache/torch/hub/checkpoints/dinov2_vitb14_pretrain.pth",
+  "provenance": "Local original Meta DINOv2 ViT-B/14 pretrained checkpoint",
+  "local_source": "/home/wt/.cache/torch/hub/facebookresearch_dinov2_main",
+  "offline": true,
+  "hashes": false,
+  "feature_policy": "Raw block outputs 8/10/12; no external final norm, consistent with historical Anchored-CCF inputs"
+}

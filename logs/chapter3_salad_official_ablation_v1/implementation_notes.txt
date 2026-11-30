@@ -1,0 +1,27 @@
+SALAD FT4 matched ablation v1
+
+Scope: read-only baseline supplement, then fresh arm_a / arm_ab / arm_abc, each4epochs/4168steps. All outputs confined to this directory. Baseline weights are loaded read-only; previous baseline directory is never written. No downloads, hashes, Pitts-val, intermediate public evaluation or score-dependent stops/tuning.
+
+Initialization and schedule:
+The original baseline model.py offline Meta loader and identical SALAD construction order are reused. Additional A/B initialization is isolated from the common torch CPU/CUDA RNG stream. B is constructed in all arms in the same order, then discarded for A-only. Shared DINO/SALAD/A/B tensors match directly; AB/ABC architecture and initial tensors identical. The stored baseline62514-place indexing and4168batch schedule are copied, with the exact original epoch/place seed rule for4views and RandAugment. Models start fresh from Meta plus seeded random SALAD; this is not continuation of trained baseline weights.
+
+A:
+Direct reuse of the full sealed CleanCRG behind previous frozen_dino_salad_v1.AnchoredCCF:1229698parameters. Unchanged L12-only3projection/two-convolution anchor plus full ConditionalComplement (independent3layer LN/projection, two local/depthwise branches, local/top/difference, spatial and global channel gates, rank32zero-output projection). New wrapper changes only rho to.05. Inputs rawL8 at frozen boundary, rawL10 after block9, normalizedL12 after block11+norm. PrefixL8cached once per step; gradients through L10/L12 flow into trainable blocks. CLS is not adapted.
+
+B:
+Directly instantiate2independent instances of prior frozen_dino_salad_v1.EMARes. Total1181376parameters;768channels,32groups,24channels/group, shared horizontal/vertical1x1gate, GN1, depthwise3x3+GELU, summed branches, zero1x1output, rho.15rms-detached*tanh. No parameter sharing, no branch deletion or width reduction.
+
+C:
+No new inference structure. Expose SALAD's64unit-normalized128D local clusters using exactly the repository's original feature/score/token/dropout/OT/normalization/flatten order. FP32Gram, all64*63offdiagonal entries squared/averaged per image. Weight.02. Pass1 performs no-grad full descriptor caching and frozen-prefix token caching. Differentiate one full-batch GPS50m MS loss. In pass2 restore each chunk's RNG, replay frozen-boundary tokens through last4blocks+A/B+SALAD, and backward surrogate_Z_gradient+.02*(chunk_images/full_images)*mean(chunk_ortho). Last epoch batch216 splits60/60/60/36 correctly. Restore the pass1 RNG stream after replay, then clip/update once.
+
+Checks:
+Exact common initial tensors, FP32zero-start identity (<1e-5), dynamic16x16/23x23 grids, complete62514place coverage per epoch, full240image/micro60 BF16 three-step smoke per arm. Direct-vs-GradCache checks include the ortho term for ABC; floating-point gradient tolerance is recorded, never described as bitwise AMP equality. Frozen parameter gradients must remainNone; every active parameter gradient finite. Smoke updates are discarded before formal fresh initialization.
+
+Benchmarks:
+Pitts-test and MSLS use native repository loaders. Baseline original metrics/hit arrays are copied read-only; only their query images are inferred for cluster diagnostics. All other models run full322FP32evaluation only after finalepoch4. Batch8matches prior evaluation. Local AmsterTime is complete1231officialCSVpairs; use both cross-domain directions and report combined2462directional queries plus each1231query direction. Local Nordland is the27592reference/27592query Patch-NetVLAD mirror with published pseudo-UTM labels and25m radius. It is a different protocol from SALAD's VPR-Bench Nordland metadata; do not compare directly to paper76.0. No GT files downloaded or new labels assigned. All listed image paths/counts/nonzero sizes checked,32sample images decoded; complete actual decode happens during inference. No byte-integrity guarantee claimed.
+
+Diagnostics/report:
+Cluster signed/squared offdiagonal means on query images, or all2462images for Amster bidirectional. Recover clusters from original SALAD channel-major8192D layout and FP32per-cluster L2 normalization. A/B residual ratios in the same query cohort. Saved numeric per-query diagnostics/hit arrays; no need to generate error-image galleries. Exact two-sided McNemar/binomial discordant-query tests atR1/5/10, baseline and adjacent arms. Amster directions sharepairs and Nordland frames are correlated; paired p is descriptive and uncorrected. SharedGPU latency fluctuation is not an extra inference operation for C. No heavyweight descriptor/token caches persisted after evaluation.
+
+Parameters:
+Baseline29770177trainable;A30999875;AB32181251;ABC32181251. Training lr6e-5/wd1e-4for every trainable parameter, warmup200 then linear to1.2e-5; no separate module learning rates or stages. MSalpha1/beta50/base0/miner.1/GPS50m; only ABCadds.02ortho. Original baseline's documented paper-code deviations retained exactly.

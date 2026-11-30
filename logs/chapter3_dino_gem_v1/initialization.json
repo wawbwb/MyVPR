@@ -1,0 +1,17 @@
+{
+  "parameters": {
+    "arm_base": 592129,
+    "arm_a": 1821827,
+    "arm_ab": 3003203,
+    "arm_abc": 4331267
+  },
+  "common_parameters_equal": true,
+  "max_difference_from_base": {
+    "arm_base": 0.0,
+    "arm_a": 0.0,
+    "arm_ab": 0.0,
+    "arm_abc": 0.1091931089758873
+  },
+  "C_step0_identity": false,
+  "explanation": "C follows specified random regional projection and sigmoid mixture, not an identity initializer"
+}

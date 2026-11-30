@@ -1,0 +1,56 @@
+{
+  "pitts-test:R1": {
+    "win": 109,
+    "loss": 107,
+    "net": 2,
+    "p_two_sided": 0.9457736301231238
+  },
+  "pitts-test:R5": {
+    "win": 54,
+    "loss": 46,
+    "net": 8,
+    "p_two_sided": 0.48411841360729146
+  },
+  "pitts-test:R10": {
+    "win": 36,
+    "loss": 29,
+    "net": 7,
+    "p_two_sided": 0.45702078541058977
+  },
+  "msls-val:R1": {
+    "win": 14,
+    "loss": 17,
+    "net": -3,
+    "p_two_sided": 0.720100131817162
+  },
+  "msls-val:R5": {
+    "win": 4,
+    "loss": 3,
+    "net": 1,
+    "p_two_sided": 1.0
+  },
+  "msls-val:R10": {
+    "win": 6,
+    "loss": 1,
+    "net": 5,
+    "p_two_sided": 0.125
+  },
+  "nordland-salad:R1": {
+    "win": 236,
+    "loss": 198,
+    "net": 38,
+    "p_two_sided": 0.0756023641058462
+  },
+  "nordland-salad:R5": {
+    "win": 148,
+    "loss": 107,
+    "net": 41,
+    "p_two_sided": 0.012098739000213271
+  },
+  "nordland-salad:R10": {
+    "win": 117,
+    "loss": 92,
+    "net": 25,
+    "p_two_sided": 0.09665740462816487
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "queries": 6816,
+  "counts": [
+    6256,
+    6559,
+    6648,
+    6691
+  ],
+  "recall": [
+    91.78403755868545,
+    96.22946009389672,
+    97.53521126760563,
+    98.16607981220658
+  ],
+  "dimension": 8448,
+  "resolution": 322,
+  "protocol": {
+    "name": "Repository native Pittsburgh25m, final test split"
+  }
+}

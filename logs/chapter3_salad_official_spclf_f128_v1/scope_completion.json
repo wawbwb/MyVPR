@@ -1,0 +1,16 @@
+{
+  "trained": [
+    "arm_a_spclf",
+    "arm_b_f128"
+  ],
+  "steps_per_arm": 4168,
+  "epochs": 4,
+  "historical_models_retrained": false,
+  "evaluation_sets": [
+    "pitts-test",
+    "msls-val",
+    "nordland-salad",
+    "nordland-legacy"
+  ],
+  "no_additional_runs": true
+}

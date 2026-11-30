@@ -1,0 +1,44 @@
+{
+  "config": {
+    "train_places": 4096,
+    "monitor_places": 128,
+    "steps": 1024,
+    "batch_places": 12,
+    "refresh": 256,
+    "active_places": 1024,
+    "patch_cap": 0.035,
+    "budget": 0.022,
+    "b_local": 0.02,
+    "anchor": 0.1,
+    "keep": 0.03,
+    "ema": 0.995,
+    "seed": 42113,
+    "selected_b_lr": 0.0008,
+    "selection_sha256": "27e9697b5f0fc4d8e347124b4706e1051ec018b3a03ee50d9f6049aa8a645032",
+    "sampling_policy": "shared online sampler driven by abc42",
+    "parent_source": "1184599569f75437a757d2dd0f5c1701decca04453d3a0217d91f452d7d61a1c"
+  },
+  "arms": {
+    "a42": [
+      "a",
+      42
+    ],
+    "ab42": [
+      "ab",
+      42
+    ],
+    "abc42": [
+      "abc",
+      42
+    ],
+    "abc43": [
+      "abc",
+      43
+    ],
+    "abc44": [
+      "abc",
+      44
+    ]
+  },
+  "code": "d0e2865ce623962643d61faa3cad22c771426208f30c0b4f1fbfd1895eac90be"
+}

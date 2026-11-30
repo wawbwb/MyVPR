@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "arms": {
+    "arm_b": {
+      "health": [
+        {
+          "step": 1,
+          "loss": 1.777871012687683,
+          "positive_pairs": 720,
+          "negative_pairs": 50041,
+          "ms": 1.777871012687683,
+          "ortho": null,
+          "ortho_weight": 0.0,
+          "weighted_ortho": 0.0,
+          "replay_max_abs": 0.0,
+          "trainable": 30951553,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.030029296875,
+            "dino.blocks.9": 0.045684814453125,
+            "dino.blocks.10": 0.129150390625,
+            "dino.blocks.11": 0.0146331787109375,
+            "norm": 0.0010276695247739553,
+            "salad": 0.012603759765625,
+            "b.0": 0.001621246337890625,
+            "b.1": 0.0007047653198242188
+          }
+        },
+        {
+          "step": 2,
+          "loss": 1.6196414232254028,
+          "positive_pairs": 660,
+          "negative_pairs": 10479,
+          "ms": 1.6196414232254028,
+          "ortho": null,
+          "ortho_weight": 0.0,
+          "weighted_ortho": 0.0,
+          "replay_max_abs": 0.0,
+          "trainable": 30951553,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.03204345703125,
+            "dino.blocks.9": 0.0308380126953125,
+            "dino.blocks.10": 0.04241943359375,
+            "dino.blocks.11": 0.0227581188082695,
+            "norm": 0.00522632896900177,
+            "salad": 0.02587890625,
+            "b.0": 0.002658843994140625,
+            "b.1": 0.00096893310546875
+          }
+        },
+        {
+          "step": 3,
+          "loss": 1.5910006761550903,
+          "positive_pairs": 656,
+          "negative_pairs": 12977,
+          "ms": 1.5910006761550903,
+          "ortho": null,
+          "ortho_weight": 0.0,
+          "weighted_ortho": 0.0,
+          "replay_max_abs": 0.0,
+          "trainable": 30951553,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.12890625,
+            "dino.blocks.9": 0.087188720703125,
+            "dino.blocks.10": 0.103302001953125,
+            "dino.blocks.11": 0.04266357421875,
+            "norm": 0.0024009752087295055,
+            "salad": 0.0302734375,
+            "b.0": 0.00261688232421875,
+            "b.1": 0.0015697479248046875
+          }
+        }
+      ],
+      "micro_images": 60,
+      "peak_allocated_MiB": 5497.7783203125,
+      "peak_reserved_MiB": 5786.0
+    },
+    "arm_bc_margin": {
+      "health": [
+        {
+          "step": 1,
+          "loss": 1.7921098041534425,
+          "positive_pairs": 720,
+          "negative_pairs": 50041,
+          "ms": 1.777871012687683,
+          "ortho": 0.7119395732879639,
+          "ortho_weight": 0.02,
+          "weighted_ortho": 0.014238791465759277,
+          "replay_max_abs": 0.0,
+          "trainable": 30951553,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.02996826171875,
+            "dino.blocks.9": 0.04559326171875,
+            "dino.blocks.10": 0.129150390625,
+            "dino.blocks.11": 0.0146636962890625,
+            "norm": 0.001028355909511447,
+            "salad": 0.012664794921875,
+            "b.0": 0.0016279220581054688,
+            "b.1": 0.0007081031799316406
+          }
+        },
+        {
+          "step": 2,
+          "loss": 1.6337763786315918,
+          "positive_pairs": 660,
+          "negative_pairs": 10472,
+          "ms": 1.6196620464324951,
+          "ortho": 0.705716609954834,
+          "ortho_weight": 0.02,
+          "weighted_ortho": 0.01411433219909668,
+          "replay_max_abs": 0.0,
+          "trainable": 30951553,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.03216552734375,
+            "dino.blocks.9": 0.0307464599609375,
+            "dino.blocks.10": 0.042572021484375,
+            "dino.blocks.11": 0.022872641682624817,
+            "norm": 0.005230937153100967,
+            "salad": 0.02593994140625,
+            "b.0": 0.0026702880859375,
+            "b.1": 0.0009708404541015625
+          }
+        },
+        {
+          "step": 3,
+          "loss": 1.6051020056009293,
+          "positive_pairs": 656,
+          "negative_pairs": 12950,
+          "ms": 1.5909079313278198,
+          "ortho": 0.7097037136554718,
+          "ortho_weight": 0.02,
+          "weighted_ortho": 0.014194074273109437,
+          "replay_max_abs": 0.0,
+          "trainable": 30951553,
+          "frozen": 58221312,
+          "gradient_max_by_group": {
+            "dino.blocks.8": 0.1287841796875,
+            "dino.blocks.9": 0.0869140625,
+            "dino.blocks.10": 0.10394287109375,
+            "dino.blocks.11": 0.042724609375,
+            "norm": 0.0023950773756951094,
+            "salad": 0.030487060546875,
+            "b.0": 0.002628326416015625,
+            "b.1": 0.0015716552734375
+          }
+        }
+      ],
+      "micro_images": 60,
+      "peak_allocated_MiB": 5497.2158203125,
+      "peak_reserved_MiB": 5806.0
+    }
+  }
+}

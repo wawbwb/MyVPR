@@ -1,0 +1,32 @@
+{
+  "parameters": {
+    "arm_c1": 2007745,
+    "arm_v1ab_c1": 4418819
+  },
+  "components": {
+    "arm_c1": {
+      "trainable_backbone": 0,
+      "A": 0,
+      "B": 0,
+      "SALAD": 1411009,
+      "C": 596736
+    },
+    "arm_v1ab_c1": {
+      "trainable_backbone": 0,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 596736
+    }
+  },
+  "common_parameters_equal": true,
+  "CA_original_formula_equivalence_error": 0.0,
+  "max_difference_from_base": {
+    "arm_c1": 0.0,
+    "arm_v1ab_c1": 0.0
+  },
+  "C_step0_identity": true,
+  "v1_common_initial_tensors_equal": true,
+  "C2_registered": false,
+  "explanation": "A/B/C1 zero residual starts; unchanged CLS; original SALAD dropout .3"
+}

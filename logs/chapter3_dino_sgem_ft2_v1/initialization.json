@@ -1,0 +1,58 @@
+{
+  "parameters": {
+    "arm_base": 14772481,
+    "arm_a": 16002179,
+    "arm_ab": 17183555,
+    "arm_abc_struct": 18511619,
+    "arm_abc_full": 18511619
+  },
+  "components": {
+    "arm_base": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "arm_a": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 0,
+      "C": 0
+    },
+    "arm_ab": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 1181376,
+      "C": 0
+    },
+    "arm_abc_struct": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 1181376,
+      "C": 1328064
+    },
+    "arm_abc_full": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 1181376,
+      "C": 1328064
+    }
+  },
+  "common_parameters_equal": true,
+  "exact_struct_full_initialization": true,
+  "signed_pool_oddness_and_finite_gradients": true,
+  "max_difference_from_base": {
+    "arm_base": 0.0,
+    "arm_a": 0.0,
+    "arm_ab": 0.0,
+    "arm_abc_struct": 0.07638606429100037,
+    "arm_abc_full": 0.07638606429100037
+  },
+  "C_step0_identity": false,
+  "explanation": "C follows specified random regional projection and sigmoid mixture, not an identity initializer"
+}

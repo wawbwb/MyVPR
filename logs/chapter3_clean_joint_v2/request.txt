@@ -1,0 +1,74 @@
+你上一轮 `chapter3_clean_joint_v1` 的复核非常准确：训练库最差 1% 间隔的大幅提升未迁移到留出集，根源在于在线采样斜率过陡（`1/0.05` 导致约 `8150×` 偏向少数异常地点）、各臂组批轨迹分化、以及 `0.15 * KL` 数值过小（约 `2.7e-4`）缺少直接超球面锚定；同时 `0.025 * rms * raw.tanh()` 在零起点斜率比方向保持径向界小 8 倍，限制了 A 的有效幅度。
+
+请在 `/home/wt/workspace/OpenVPRLab` 下开启新独立实验 `chapter3_clean_joint_v2`（产出写入 `logs/chapter3_clean_joint_v2/`，保持官方权重、只读缓存 `logs/chapter3_joint_unified_v2/gsv` 及历史目录只读；按上轮相同方式只做历史文件元数据快速审计，跳过耗时的百 GB 全文件字节 SHA256 重算，但保留官方模型 tensor hash 与本轮源码/检查点 SHA256 校验）。
+
+本轮严格执行你在 `postrun_analysis.md` 中提出的科学设计：锁定已胜出的 `shared` 模式简洁架构与共同初始化，在共享一致组批轨迹下直接对照“静态均衡日程（`static`）”与“高覆盖率均衡在线刷新（`balanced_online`）”，并记录同权重关闭 C 的 `own_ab` 读出以精确分离模块作用。
+
+---
+
+### 一、保持零杂乱常数的三项精确数值修正（`src/models/clean_joint_vpr_v2.py`）
+
+1. **`CleanCRG`（模块 A）**：
+   保持 `v1` 完全不变（`1,229,698` 参数，内部两级卷积正常初始化，仅 `self.up` 与 `complement` 末端 `branch.up` 全零初始化）。
+
+2. **`CleanRBRAv2`（模块 B，仍仅唯一物理半径 `rho = 0.025`，修复零点梯度衰减与区域峰值过冲）**：
+   - 基础有界残差改用与 `unified_v1` 一致的方向保持平滑径向界（零点初始斜率恢复为 `0.20 * rms`，渐近上界仍严格为 `0.025 * ||last||`）：
+     ```python
+     norm = last.norm(dim=1, keepdim=True)
+     proposal = 0.20 * norm * (last.shape[1] ** -0.5) * raw
+     limit = (0.025 * norm).clamp_min(1e-12)
+     base = proposal * torch.rsqrt(1.0 + (proposal.norm(dim=1, keepdim=True) / limit).square())
+     ```
+   - 空间权重（`spatial=True`）：保持 `6×6` 池化去均值通道 L2 归一化与 `768->32->1` 打分头不变，将温和温度设为 `logits = 0.5 * self.score(tiles).tanh()`，再做 `weights = (logits.flatten(1).softmax(1) * 36.0).reshape_as(logits)`、双线性插值与严格逐图 Frobenius 能量匹配：
+     ```python
+     candidate = base * F.interpolate(weights, last.shape[-2:], mode="bilinear", align_corners=False)
+     e_ref = base.flatten(1).square().sum(1) + 1e-12
+     e_cand = candidate.flatten(1).square().sum(1) + 1e-12
+     delta = candidate * torch.sqrt(e_ref / e_cand)[:, None, None, None]
+     ```
+     （抑制个别格子 `4×` 峰值过冲，同时保持给定同 `raw` 下 `||delta||_F == ||base||_F` 相对误差 `< 1e-6`）。
+
+3. **`CleanDRA`（模块 C）**：
+   固定使用 `v1` 中全面胜出的 `mode = 'shared'`（`140,674` 参数，`4×4` 区域卷积 + Transformer 编码器，`q_base` 零改写，`scores = scale[i].tanh() * (query @ keys.T)`，特征接口 STE 系数 `0.10`）。在 `return_aux=True` 或评测诊断时同时返回同权重下未经 C 的 `z_ab`（即 `own_ab`）。
+
+---
+
+### 二、纯净三项自蒸馏目标 + 共享轨迹“静态 vs 均衡在线”双方案对照
+
+1. **增强超球面保持的纯净损失（无任何 `hinge / slack / clamp` 手工补丁）**：
+   针对 `v1` 中 `0.15 * kd` 仅 `2.7e-4` 导致留出漂移的问题，加入标准单位向量余弦自蒸馏锚定 `anchor(z, ref) = (1.0 - (z * ref.detach()).sum(dim=-1)).mean()` 并恢复 `KL` 合理权重：
+   - `L_ab = MS(z_ab) + 0.50 * KL(P_boq || P_ab, tau=0.07) + 0.08 * anchor(z_ab, z_boq)`
+   - `L_abc = MS(z_abc) + 0.50 * KL(P_own_ab || P_abc, tau=0.07) + 0.20 * anchor(z_abc, z_own_ab)`
+   - `a` / `ab` 臂优化 `L_ab`；`abc` 臂单次反向传播优化 `0.5 * L_ab + 0.5 * L_abc`。
+   - 优化器与退火保持 `v1` 不变：`rates = (2.5e-4, 5e-4, 4e-4)`，`wd = 1e-3`，1536 步，5% warmup 后余弦退火至 20%，全局梯度裁剪 `1.0`，偏置校正 EMA `0.995`。
+
+2. **阶段 0：3 步工程冒烟检查（`logs/chapter3_clean_joint_v2/smoke/`）**：
+   核验精确零起点、第 2 步全部活跃层权重获得非零有限梯度、逐图能量守恒相对误差 `< 1e-6`、损失有限无 NaN、官方模型 tensor hash 不变。丢弃冒烟权重。
+
+3. **阶段 1 先导：严格同初值、组内共享轨迹的“静态 vs 均衡在线”对照（`logs/chapter3_clean_joint_v2/pilot/`，严禁读取公开集）**：
+   固定种子 42，同步训练两组各 3 个臂（共 6 个先导臂，组内 `A / AB / ABC` 在每一步 `1..1536` 严格共享完全相同的批次 `places` 与 `grid`，彻底消除 `v1` 的组间轨迹分化混杂）：
+   - **S 组（静态日程组：`s_a`, `s_ab`, `s_abc`）**：
+     直接复用历史已验证高覆盖率的固定 1536 步日程 `logs/chapter3_joint_unified_v3/shared/main_schedule/contract.json`（含其定义的每步 `places` 与 `size`）。
+   - **M 组（高覆盖率均衡在线组：`m_a`, `m_ab`, `m_abc`，三臂同步逐步训练）**：
+     每 `256` 步（第 1 步用冻结 `boq.npy`，第 `257, 513, 769, 1025, 1281` 步开始前用当前 `m_ab` 编码 4096 训练地点统一生成接下来 256 步的共享日程，供 `m_a / m_ab / m_abc` 三臂共同使用；`grid` 按 `step % 4 == 0` 取 `20`、其余取 `23`）：
+     - 温和采样温度：`logits = -np.clip(margin, -0.2, 0.5) / 0.25`（最大/最小采样比从 `8150×` 降至约 `16×`）；
+     - 高覆盖组批：每个 256 步周期先生成 `4096` 地点的随机打乱队列，每步依次取出 `12` 个不重复基础地点（保证每 256 步至少无放回覆盖 `3072` 个不同地点，全程覆盖全部 `4096` 个训练地点），再按上述温和权重抽出难锚点并将它们各自的全库第一合法（GPS>=50m 且未在当前批中出现）混淆地点补足剩余 `4` 个位置（凑满互不重复的 16 个地点）。
+
+4. **科学合理的 GSV 留出验收与自动选型规则（128 留出地点，四图库共 1536 查询事件，`grid=23` 与 `grid=20`）**：
+   鉴于官方 BoQ 本身在 GSV 上预训练已饱和（剩余 34 个错例多为严重遮挡异常值，连历史公开集 `+10` 的 `unified_v2` 在该子集上也无正增益），不再将那 34 个极端异常值设为硬否决项（仍保留 `error_margin_gain` 作为描述性诊断汇报，并汇报同权重内部对照 `X_abc` vs `X_abc_own_ab`）：
+   某一组 `X in (S, M)` 通过验收需同时满足：
+   1. `X_a`：`grid=23` R@1 `>= boq` 且 `grid=20` R@1 `>= boq - 2`，`grid=23 boundary256_margin > boq + 0.0015`（验证方向保持径向界已解除 `v1` 的梯度衰减）；
+   2. `X_ab`：双网格 R@1 均 `>= X_a`，`grid=23 boundary256_margin >= X_a - 0.0001`，双网格相对 `X_a` 安全退化率（正间隔下降 `> 0.008`）均 `<= 1.5%`；
+   3. `X_abc`：双网格 R@1 均 `>= X_ab` 且 `grid=23 R@1 >= boq`，`grid=23 boundary256_margin > X_ab` 且同权重内部对照 `boundary256(X_abc) > boundary256(X_abc_own_ab)`，`grid=23` 上 `d_cos(X_abc, X_abc_own_ab) <= 0.025`，双网格相对 `X_ab` 及相对 `X_abc_own_ab` 的安全退化率均 `<= 1.5%`。
+
+   - 若 S 组与 M 组均未通过，立即停止流水线并输出完整对比报告（明确回答静态 vs 均衡在线的泛化差异），绝不运行公开集评测。
+   - 若通过（若两组均通过，按 `X_abc` 的 `boundary256_23 + 0.5 * boundary256_20 + 0.5 * worst10_23` 更高者自动选定唯一胜出日程机制 `selected_regime`），进入阶段 2。
+
+---
+
+### 三、阶段 2：正式 5 臂训练与单次公开集评测（`logs/chapter3_clean_joint_v2/formal/`）
+
+使用胜出的 `selected_regime` 从零运行正式 5 臂（`a42, ab42, abc42, abc43, abc44`；若 `M` 胜出，5 臂继续同步训练并严格共用 `ab42` 生成的共享日程以保证消融与多种子公平性；其中种子 42 的三臂须核验与先导对应臂逐张量误差为 0）。全部 1536 步完成后一次性评测 `322×322` 与 `280×280` 下的 `Pitts30k-val`、`Pitts30k-test`、`MSLS-val`（在线末步与 EMA 完整报告，不择优），生成 `review.md` 与 `postrun_analysis.md`：
+1. 汇报静态日程（S）与高覆盖均衡在线刷新（M）的留出泛化对比及训练地点覆盖数；
+2. 汇报同权重 `own_ab -> abc` 与跨臂 `boq -> a42 -> ab42 -> abc42` 的逐查询成对翻盘检验；
+3. 客观对比正式三种子均值与官方 BoQ、`light_abc_v4`、`unified_v1/v2` 及历史分阶段均值（`7276.33 / 6395.33 / 695.67`）。

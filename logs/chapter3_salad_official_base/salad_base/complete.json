@@ -1,0 +1,9 @@
+{
+  "epochs": 4,
+  "steps": 4168,
+  "trainable_parameters": 29770177,
+  "dimension": 8448,
+  "training_seconds": 5308.68440183904,
+  "peak_allocated_MiB": 5010.15380859375,
+  "peak_reserved_MiB": 5292.0
+}

@@ -1,0 +1,91 @@
+你上一轮 `chapter3_clean_joint_v2` 的双网格复核非常清晰：
+1) 均衡在线组实现了两网格 R@1 稳定（1504/1504）及 A->AB->ABC 边界间隔严格单调递增、0% 安全退化，但因 12 个随机基础地点稀释了难例对密度，整体边界间隔低于静态高密度日程；
+2) `own-AB cosine` 仅 `0.00029`（静态）与 `0.000042`（在线），表明双向对称 `0.50 * KL(tau=0.07)` 叠加 `0.08 / 0.20` 锚定过度限制了 A 与 C 扩大正负样本分差，导致 A 差 `0.00026` 未过 `+0.0015` 门槛。
+
+请在 `/home/wt/workspace/OpenVPRLab` 下开启新独立实验 `chapter3_clean_joint_v3`（产出写入 `logs/chapter3_clean_joint_v3/`，只读复用 `logs/chapter3_joint_unified_v2/gsv`，历史目录只做快速文件元数据检查，跳过耗时的全文件字节 SHA256 重算，保留官方模型 tensor hash 与本轮源码/检查点 SHA256 校验）。
+
+本轮严格执行你在 `checked_final_analysis.md` 中提出的下一步科学方案：**先在固定静态轨迹上完成 `{MLGA, CleanCRG} × {双向KL损失, 单向间隔保持损失}` 的 2×2 因果对照定位 A 的瓶颈，再将胜出的 A 与损失接入改进的零魔法常数 B/C，对照纯静态日程与保留簇密度的微创在线伙伴替换，通过 GSV 门槛后自动执行正式五臂与单次公开集评测**。
+
+---
+
+### 一、网络与损失定义（`src/models/clean_joint_vpr_v3.py`，无人工阈值补丁）
+
+1. **两种待对照的 A 模块（输出均为无界 `raw`，统一交由同一 `CleanRBRAv3` 限幅以确保绝对公平）**：
+   - `'mlga'`：直接复用 `light_abc_vpr.py` 的 `MLGA`（`164,992` 参数，读取 `(L10, L12)`，`up` 零初始化）；
+   - `'crg'`：直接复用 `clean_joint_vpr.py` 的 `CleanCRG`（`1,229,698` 参数，读取 `(L8, L10, L12)`，`up` 与 `branch.up` 零初始化，内部两级卷积正常非零初始化）。
+
+2. **`CleanRBRAv3`（模块 B：唯一物理半径 `rho = 0.025` + 标准隐层维度缩放 `1 / sqrt(d_B)`）**：
+   - 基础方向保持径向界与 `v2` 完全相同：
+     ```python
+     norm = last.norm(dim=1, keepdim=True)
+     proposal = 0.20 * norm * (last.shape[1] ** -0.5) * raw
+     limit = (0.025 * norm).clamp_min(1e-12)
+     base = proposal * torch.rsqrt(1.0 + (proposal.norm(dim=1, keepdim=True) / limit).square())
+     ```
+   - 当 `spatial=True` 时：`6×6` 池化去均值通道 L2 归一化，经瓶颈头 `Conv2d(768, 32, 1) -> GELU -> Conv2d(32, 1, 1)`（隐藏维 `d_B = 32`），采用标准 Transformer 维度缩放替代人工温度常数（将空间倍率自然约束在 `[0.84, 1.19]`，修复 `v2` 静态组 `20×20` 局部过调制掉 1 条的问题）：
+     ```python
+     logits = self.score(tiles).tanh() * (32 ** -0.5)
+     weights = (logits.flatten(1).softmax(1) * 36.0).reshape_as(logits)
+     candidate = base * F.interpolate(weights, last.shape[-2:], mode="bilinear", align_corners=False)
+     ref = base.flatten(1).square().sum(1) + 1e-12
+     energy = candidate.flatten(1).square().sum(1) + 1e-12
+     delta = candidate * (ref / energy).sqrt()[:, None, None, None]
+     ```
+
+3. **`CleanDRA`（模块 C）**：保持 `v2` 的 `mode='shared'` 完全不变（`140,674` 参数，`4×4` 区域卷积 + Transformer 编码器，`q_base` 零改写，`scores = scale[i].tanh() * (query @ keys.T)`，特征接口 STE 系数 `0.10`，同时输出同权重 `z_ab` 即 `own_ab`）。
+
+4. **两种待对照的训练目标**：
+   - `'kl_v2'`（完全复刻 `clean_joint_v2` 的 `ObjectiveV2`，保证 `crg + kl_v2` 在静态日程上可精确复现 `v2` 的 `s_a`）：
+     `L_branch = MS(z) + 0.50 * KL(P_ref || P, tau=0.07) + w_anc * anchor(z, ref)`（AB 取 `w_anc=0.08`，ABC 取 `w_anc=0.20`）。
+   - `'oneway'`（单向不退化检索目标，解除双向 `KL` 对拉大分差的反向抑制，且不含任何 `slack` 或 `clamp` 截断常数）：
+     设批内相似度矩阵 `S = z @ z.T`，最强正例减合法（GPS>=50m）最强负例间隔 `m(z) = S.masked_fill(~pos, -inf).max(1).values - S.masked_fill(~neg, -inf).max(1).values`，最难正负对差 `hard_gap = S.masked_fill(~neg, -inf).max(1).values - S.masked_fill(~pos, +inf).min(1).values`：
+     - `loss_hard = F.softplus(hard_gap[valid_pn] / 0.05).mean()`
+     - `loss_keep = F.relu(m(ref.detach()) - m(z))[valid_pn & (m(ref.detach()) > 0)].mean()`（单向：当 `m(z) >= m(ref)` 时恒为 `0`，绝不阻碍模型拉大分差！）
+     - `loss_anc = (1.0 - (z * ref.detach()).sum(-1)).mean()`
+     - 分支损失：`L_branch(z, ref, w_anc) = MS(z) + 0.15 * loss_hard + 0.20 * loss_keep + w_anc * loss_anc`（AB 对 `z_boq` 取 `w_anc = 0.03`；ABC 对 `z_own_ab.detach()` 取 `w_anc = 0.05`，总损失仍为 `0.5 * L_ab + 0.5 * L_abc`）。
+
+---
+
+### 二、分阶段因果验证与预注册放行流水线（严禁在门槛全部通过前访问公开集）
+
+优化器统一：`AdamW(wd=1e-3)`，`A / B / C` 初始学习率 `(2.5e-4, 5e-4, 4e-4)`，1536 步，5% warmup 后余弦退火至 20%，全局梯度裁剪 `1.0`，偏置校正 EMA `0.995`。
+
+#### 阶段 0：3 步工程冒烟检查（`logs/chapter3_clean_joint_v3/smoke/`）
+检查两种 A 结构与完整 ABC 的精确零起点、第 2 步全活跃层非零有限梯度、逐图能量守恒误差 `< 1e-6`、两种损失无 NaN/Inf、官方 tensor hash 一致。丢弃冒烟权重。
+
+#### 阶段 1A：固定静态日程下 `A 模块 × 损失目标` 2×2 对照（`logs/chapter3_clean_joint_v3/pilot_a/`）
+固定种子 42、统一使用静态日程 `logs/chapter3_joint_unified_v3/shared/main_schedule/contract.json` 同步训练 4 个纯 A 臂（`spatial=False, c=None`）：
+1. `a_mlga_kl`：（`mlga`, `kl_v2`）
+2. `a_crg_kl`：（`crg`, `kl_v2`）——核验与 `clean_joint_v2` 的 `s_a` 高度一致
+3. `a_mlga_oneway`：（`mlga`, `oneway`）
+4. `a_crg_oneway`：（`crg`, `oneway`）
+
+在 GSV 128 留出地点的 1536 查询事件（`grid=23` 与 `grid=20`）上输出完整 2×2 主效应与交互效应表，并筛选满足 **A 门槛** 的候选：
+- `grid=23` R@1 `>= boq`（1503）且 `grid=20` R@1 `>= boq - 2`（1503）；
+- `grid=23 boundary256_margin > boq + 0.0015`（即 `> 0.0689733`）。
+若 4 个候选均未通过 A 门槛，立即停止流水线并输出 2×2 诊断报告。若有候选通过，按 `boundary256_23 + 0.5 * boundary256_20 + 0.5 * worst154_23` 最高者自动锁定唯一胜出组合 `(selected_a, selected_loss)`。
+
+#### 阶段 1B：锁定 `(selected_a, selected_loss)` 后，对比“纯静态簇日程（S）”与“保留簇密度的微创混淆替换（H）”（`logs/chapter3_clean_joint_v3/pilot_bc/`）
+针对 `v2` 中“S 组难例簇密度高但缺少实时混淆对、M 组随机地点稀释密度但实时混淆对使 C 增益提升 7 倍”的互补现象，设计融合日程 **H（Cluster-Preserving Hybrid）**：
+- H 日程每一步直接继承 `main_schedule[step]` 的 `grid` 以及前 `12` 个高密度簇地点 `base12 = row['places'][:12]`（第 1..256 步完全使用原 16 地点）；
+- 在第 `257, 513, 769, 1025, 1281` 步开始前，用当前 `h_ab` 模型刷新 4096 训练地点全库间隔与合法（GPS>=50m）混淆伙伴表；对后续 256 步中每步的 `base12`，按当前全库间隔从小到大排序，依次取最难地点的第一合法未入批混淆伙伴补足后 `4` 个席位（凑满互异的 16 地点，既保留 75% 原静态难例簇密度，又在批内精确注入 4 对当前 `AB` 的真实全库混淆对！`h_a / h_ab / h_abc` 严格同步共享每步的 16 地点）。
+
+在种子 42 下运行：
+- **S 组**：直接复用阶段 1A 胜出的 `s_a`，同步训练同日程下的 `s_ab`、`s_abc`；
+- **H 组**：同步训练共享 H 日程的 `h_a`、`h_ab`、`h_abc`。
+
+对 `G in (S, H)` 核验完整 **ABC 放行门槛**：
+1. `G_a` 满足阶段 1A 的 A 门槛；
+2. `G_ab`：双网格 R@1 `>= G_a`，`grid=23 boundary256_margin >= G_a - 0.00005`，双网格相对 `G_a` 安全退化率（正间隔下降 `> 0.008`）`<= 1.5%`；
+3. `G_abc`：双网格 R@1 `>= G_ab` 且 `grid=23 R@1 >= boq`，`grid=23 boundary256_margin > G_ab + 0.0001` 且同权重内部对照 `boundary256(G_abc) > boundary256(G_abc_own_ab) + 0.0001`，`0.0005 <= d_cos(G_abc, G_abc_own_ab) <= 0.025`（确认 C 已解除 `4e-5` 冻结且未越界），双网格相对 `G_ab` 与 `G_abc_own_ab` 的安全退化率均 `<= 1.5%`。
+
+若 S 与 H 均未通过，立即停止流水线并输出完整报告，绝不访问公开集；若通过，按 `G_abc` 的 `boundary256_23 + 0.5 * boundary256_20 + 0.5 * worst154_23` 最高者选定唯一 `selected_schedule` 进入阶段 2。
+
+---
+
+### 三、阶段 2：正式 5 臂训练与单次公开集评测（`logs/chapter3_clean_joint_v3/formal/`）
+
+固定 `(selected_a, selected_loss, selected_schedule)` 从零运行正式 5 臂（`a42, ab42, abc42, abc43, abc44`；若 H 胜出，5 臂同步共享由 `ab42` 驱动生成的完全相同 H 日程以确保多种子与模块消融严格同批次；核验种子 42 三臂与先导逐张量一致）。1536 步全部完成后，一次性在 `322×322` 与 `280×280` 上评测 `Pitts30k-val`、`Pitts30k-test`、`MSLS-val`（在线末步与 EMA 完整披露，不择优），生成 `review.md` 与 `checked_final_analysis.md`：
+1. 汇报阶段 1A 的 `2×2`（`MLGA vs CleanCRG` × `KL vs OneWay`）完整因子归因；
+2. 汇报阶段 1B 的 `纯静态簇 S` vs `保簇微创在线替换 H` 对 A/B/C 各级增益与 `own-AB cosine` 释放的影响；
+3. 汇报公开集逐查询翻盘及相对官方 BoQ、`light_abc_v4`、`unified_v1/v2` 与历史分阶段均值（`7276.33 / 6395.33 / 695.67`）的完整对比。

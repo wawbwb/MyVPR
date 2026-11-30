@@ -1,0 +1,36 @@
+{
+  "epoch_1": "62514 places exactly once",
+  "epoch_2": "62514 places exactly once",
+  "epoch_3": "62514 places exactly once",
+  "epoch_4": "62514 places exactly once",
+  "pitts-test": {
+    "raw_hits_match": true,
+    "counts": [
+      6272,
+      6555,
+      6641,
+      6682
+    ],
+    "queries": 6816
+  },
+  "msls-val": {
+    "raw_hits_match": true,
+    "counts": [
+      681,
+      710,
+      713,
+      719
+    ],
+    "queries": 740
+  },
+  "weights": {
+    "epoch_3.pt": 119102030,
+    "epoch_1.pt": 119102030,
+    "final.pt": 119097972,
+    "epoch_4.pt": 119102030,
+    "training.pt": 357337447,
+    "epoch_2.pt": 119102030
+  },
+  "log_complete": true,
+  "hashes": false
+}

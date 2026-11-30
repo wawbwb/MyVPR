@@ -1,0 +1,31 @@
+{
+  "queries": 27592,
+  "counts": [
+    22900,
+    25427,
+    26103,
+    26607
+  ],
+  "recall": [
+    82.99507103508263,
+    92.15352276022035,
+    94.60350826326471,
+    96.4301246738185
+  ],
+  "dimension": 8448,
+  "resolution": 322,
+  "protocol": {
+    "name": "Nordland Patch-NetVLAD mirror, published pseudo-UTM radius25m",
+    "source_readme": "/home/wt/workspace/OpenVPRLab/datasets/nordland/README.txt",
+    "source_index": [
+      "/home/wt/workspace/OpenVPRLab/datasets/nordland/images/test/database_images_paths.txt",
+      "/home/wt/workspace/OpenVPRLab/datasets/nordland/images/test/queries_images_paths.txt"
+    ],
+    "source_url": "https://github.com/gmberton/VPR-datasets-downloader#nordland",
+    "positive_definition": "Euclidean distance <=25 in author-provided filename pseudo-UTM; approximately +/-10 frames per local README",
+    "not_SALAD_VPRBench_split": true,
+    "warning": "Not directly comparable to SALAD paper76.0; official SALAD precomputed Nordland GT/index are not present",
+    "positive_count_min": 11,
+    "positive_count_max": 21
+  }
+}

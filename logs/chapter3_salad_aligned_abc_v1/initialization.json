@@ -1,0 +1,54 @@
+{
+  "arm_a_cbclf": {
+    "trainable_parameters": 30069825,
+    "delta_parameters": 299648,
+    "common_initial_tensors_exact": true,
+    "RNG_matches_base": true,
+    "initial_descriptor_max_abs_vs_base": 0.00022471975535154343,
+    "recording_readout_max_abs": 0.0,
+    "initial_residual_ratio": {
+      "mean": 0.011781659908592701,
+      "min": 0.011395695619285107,
+      "max": 0.012014231644570827
+    },
+    "activation_in_requested_range": true,
+    "auxiliary_frozen_cache_dtypes": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ]
+  },
+  "arm_b_ema768_decoupled_x2": {
+    "trainable_parameters": 30951553,
+    "delta_parameters": 1181376,
+    "common_initial_tensors_exact": true,
+    "RNG_matches_base": true,
+    "initial_descriptor_max_abs_vs_base": 0.0,
+    "recording_readout_max_abs": 0.0
+  },
+  "arm_c1_adaptive_dustbin": {
+    "trainable_parameters": 29868739,
+    "delta_parameters": 98562,
+    "common_initial_tensors_exact": true,
+    "RNG_matches_base": true,
+    "initial_descriptor_max_abs_vs_base": 0.0,
+    "recording_readout_max_abs": 0.0,
+    "dynamic_z_initial_mean": 1.0,
+    "dynamic_z_initial_spatial_std": 0.0
+  },
+  "arm_c2_cproto": {
+    "trainable_parameters": 29770177,
+    "delta_parameters": 0,
+    "common_initial_tensors_exact": true,
+    "RNG_matches_base": true,
+    "initial_descriptor_max_abs_vs_base": 0.0,
+    "recording_readout_max_abs": 0.0
+  },
+  "arm_b_ema768_decoupled_x1": {
+    "trainable_parameters": 30360865,
+    "delta_parameters": 590688,
+    "common_initial_tensors_exact": true,
+    "RNG_matches_base": true,
+    "initial_descriptor_max_abs_vs_base": 0.0,
+    "recording_readout_max_abs": 0.0
+  }
+}

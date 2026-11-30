@@ -1,0 +1,56 @@
+{
+  "baseline->arm_boq_ft_pitts-val": {
+    "win": 18,
+    "loss": 18,
+    "net": 0,
+    "p_two_sided": 1.0
+  },
+  "baseline->arm_boq_ft_pitts-test": {
+    "win": 8,
+    "loss": 26,
+    "net": -18,
+    "p_two_sided": 0.0029350556433200836
+  },
+  "baseline->arm_boq_ft_msls-val": {
+    "win": 1,
+    "loss": 0,
+    "net": 1,
+    "p_two_sided": 1.0
+  },
+  "baseline->arm_boq_a_pitts-val": {
+    "win": 22,
+    "loss": 19,
+    "net": 3,
+    "p_two_sided": 0.755228657504631
+  },
+  "baseline->arm_boq_a_pitts-test": {
+    "win": 10,
+    "loss": 29,
+    "net": -19,
+    "p_two_sided": 0.0033778479119064286
+  },
+  "baseline->arm_boq_a_msls-val": {
+    "win": 1,
+    "loss": 1,
+    "net": 0,
+    "p_two_sided": 1.0
+  },
+  "arm_boq_ft->arm_boq_a_pitts-val": {
+    "win": 6,
+    "loss": 3,
+    "net": 3,
+    "p_two_sided": 0.5078125
+  },
+  "arm_boq_ft->arm_boq_a_pitts-test": {
+    "win": 4,
+    "loss": 5,
+    "net": -1,
+    "p_two_sided": 1.0
+  },
+  "arm_boq_ft->arm_boq_a_msls-val": {
+    "win": 0,
+    "loss": 1,
+    "net": -1,
+    "p_two_sided": 1.0
+  }
+}

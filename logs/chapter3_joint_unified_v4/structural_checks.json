@@ -1,0 +1,19 @@
+{
+  "full_batch_cap25": true,
+  "fp32_boundary_range_checked": true,
+  "cap_applied_norm": 4.050063492664175e-06,
+  "retrieval_norm": 1.6200254279911282e-05,
+  "first_step_ice_norm": 9.999999704329549e-06,
+  "zero_ret_after_step1_zero_aux": true,
+  "radial_zero_and_direction": true,
+  "slack_values": [
+    0.001500000013038516,
+    0.001500000013038516,
+    0.003900000127032399,
+    0.023899998515844345
+  ],
+  "single_target_positive": true,
+  "new_loss_finite": true,
+  "public_data_used": false,
+  "backbone_passes": 0
+}

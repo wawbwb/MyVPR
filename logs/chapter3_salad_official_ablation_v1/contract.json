@@ -1,0 +1,61 @@
+{
+  "arms": [
+    "arm_a",
+    "arm_ab",
+    "arm_abc"
+  ],
+  "seed": 42,
+  "epochs": 4,
+  "places": 62514,
+  "steps": 4168,
+  "batch_places": 60,
+  "views": 4,
+  "full_batch_images": 240,
+  "last_batch_places": 54,
+  "micro_images": 60,
+  "precision": "torch.bfloat16",
+  "train_resolution": 224,
+  "eval_resolution": 322,
+  "augmentation": "Resize BILINEAR + RandAugment3 BILINEAR + ToTensor + ImageNet Normalize",
+  "lr": 6e-05,
+  "wd": 0.0001,
+  "warmup": 200,
+  "lr_final": 1.2e-05,
+  "clip": 1.0,
+  "loss": "MS alpha1 beta50 base0, Cosine miner epsilon.1, GPS50m negative mask",
+  "official_code_differences": [
+    "weight_decay",
+    "warmup",
+    "GPS filter",
+    "deterministic sampling stream",
+    "GradCache/mixed precision implementation"
+  ],
+  "trainable_blocks": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "trainable_norm": true,
+  "shuffle": "fixed city order; in-city permutation every epoch",
+  "drop_last": false,
+  "gradcache": "cached L8 prefix + no-grad descriptors; full-batch derivative; RNG-restored differentiable replay",
+  "hashes": false,
+  "offline": true,
+  "baseline_read_only": "/home/wt/workspace/OpenVPRLab/logs/chapter3_salad_official_base",
+  "schedule_source": "/home/wt/workspace/OpenVPRLab/logs/chapter3_salad_official_base/schedule.json",
+  "place_index_source": "/home/wt/workspace/OpenVPRLab/logs/chapter3_salad_official_base/dataset.json",
+  "A": "Full sealed CleanCRG/AnchoredCCF1229698 parameters, L12 anchor + L8/L10/L12 conditional branches; rho.05",
+  "B": "Two independent original frozen_salad_v1 EMARes768/G32/rho.15 blocks",
+  "C": "No inference network change; MS+.02*per-sample offdiag64clusterGram squared",
+  "gradcache_ortho": "Pass2 micro_bs/full_bs weighted sum; no microbatch retrieval losses",
+  "common_initial_DINO_SALAD": true,
+  "AB_ABC_same_initial_tensors": true,
+  "final_epoch_only": true,
+  "evaluation_sets": [
+    "pitts-test",
+    "msls-val",
+    "nordland",
+    "amstertime"
+  ]
+}

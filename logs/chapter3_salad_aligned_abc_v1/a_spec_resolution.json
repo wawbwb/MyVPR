@@ -1,0 +1,10 @@
+{
+  "gamma": 0.1,
+  "user_explicitly_approved": true,
+  "original_gamma": 0.05,
+  "original_observed_ratio": 0.0058908299542963505,
+  "expected_initial_ratio": 0.011781659908592701,
+  "accept_measured_initial_ratio": false,
+  "reason": "User selected gamma.10 to satisfy requestedapprox1-5% initial activation",
+  "other_modules_and_hyperparameters_unchanged": true
+}

@@ -65,3 +65,35 @@ datasets/
 !/doc/创新点2/证据包/
 /doc/创新点2/证据包/*
 !/doc/创新点2/证据包/README.md
+
+# Source-only experiment migration: runtime state and heavy artifacts remain local.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.lock
+!/logs/
+/logs/**
+!/logs/**/
+!/logs/**/*.py
+!/logs/**/*.md
+!/logs/**/*.yaml
+!/logs/**/*.yml
+!/logs/**/contract.json
+!/logs/**/protocol_plan.json
+!/logs/**/execution_plan.json
+!/logs/**/initialization.json
+!/logs/**/a_spec_resolution.json
+!/logs/**/complete.json
+!/logs/**/latency.json
+!/logs/**/*_322.json
+!/logs/chapter3_salad_official_spclf_f128_v1/official_nordland/Nordland_*.npy
+# Compact baseline query evidence needed by paired comparisons, not feature banks.
+!/logs/chapter3_salad_official_base/salad_base/*_322.npz
+!/logs/chapter3_salad_official_spclf_f128_v1/salad_base/*_322.npz
+!/logs/chapter3_salad_official_aligned_v1/base_aligned/*_322.npz
+# Existing frozen Pair-VPR provenance bundle remains preserved in cloud history.
+!/doc/pairvpr_official_paired_audit_v1/predictions.npz

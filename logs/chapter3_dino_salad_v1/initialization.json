@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "arm_base": 15591361,
+    "arm_a": 16821059,
+    "arm_ab": 18002435,
+    "arm_abc": 18002435
+  },
+  "components": {
+    "arm_base": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 0,
+      "B": 0,
+      "SALAD": 1411009,
+      "C": 0
+    },
+    "arm_a": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 0,
+      "SALAD": 1411009,
+      "C": 0
+    },
+    "arm_ab": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 0
+    },
+    "arm_abc": {
+      "tail": 14178816,
+      "official_norm": 1536,
+      "A": 1229698,
+      "B": 1181376,
+      "SALAD": 1411009,
+      "C": 0
+    }
+  },
+  "common_parameters_equal": true,
+  "exact_AB_ABC_initialization": true,
+  "dead_zone_zero_gradient": true,
+  "max_difference_from_base": {
+    "arm_base": 0.0,
+    "arm_a": 0.0,
+    "arm_ab": 0.0,
+    "arm_abc": 0.0
+  },
+  "C_extra_parameters": 0,
+  "explanation": "All four models match in eval mode at step0; dropout remains official .3 during training"
+}

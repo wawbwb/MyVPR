@@ -1,0 +1,61 @@
+{
+  "query_only": true,
+  "queries": 740,
+  "statistics": {
+    "cluster_cosine": {
+      "mean": 0.12058587902905167,
+      "std": 0.025575216695759392,
+      "min": 0.06737407296895981,
+      "max": 0.26191627979278564
+    },
+    "cluster_squared": {
+      "mean": 0.06959250504906113,
+      "std": 0.012865488904023014,
+      "min": 0.043157193809747696,
+      "max": 0.13156375288963318
+    },
+    "z_image_mean": {
+      "mean": 1.0067200660705566,
+      "std": 0.0,
+      "min": 1.0067200660705566,
+      "max": 1.0067200660705566
+    },
+    "z_spatial_std": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "z_square_mean": {
+      "mean": 1.0134855508804321,
+      "std": 0.0,
+      "min": 1.0134855508804321,
+      "max": 1.0134855508804321
+    },
+    "dustbin_mean_probability": {
+      "mean": 0.8847037511902887,
+      "std": 0.0023503959519173344,
+      "min": 0.8798062205314636,
+      "max": 0.8971907496452332
+    },
+    "dustbin_total_probability_mass": {
+      "mean": 468.0082723669104,
+      "std": 1.243359363854064,
+      "min": 465.41748046875,
+      "max": 474.6138916015625
+    }
+  },
+  "parameter_diagnostics": {
+    "offdiagonal_cosine_mean": 0.01552693359553814,
+    "offdiagonal_cosine_squared_mean": 0.008848022669553757,
+    "ortho_loss": 0.5574253797531128,
+    "dust_bin": 1.0067201852798462
+  },
+  "dynamic_z": {
+    "mean": 1.0067200660705566,
+    "across_image_mean_std": 0.0,
+    "mean_within_image_spatial_std": 0.0,
+    "combined_std": 0.0005093636482917561
+  },
+  "dustbin_note": "Sinkhorn has fixed row marginals. Average dustbin mass alone is not an unconstrained discard-rate metric; finite-iteration/spatial changes must be interpreted with retrieval."
+}

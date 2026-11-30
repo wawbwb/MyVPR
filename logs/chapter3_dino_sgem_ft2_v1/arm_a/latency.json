@@ -1,0 +1,8 @@
+{
+  "ms_mean": 22.307574424743652,
+  "ms_median": 22.95198345184326,
+  "precision": "fp32",
+  "batch": 1,
+  "repeats": 50,
+  "caveat": "Shared GPU timings include contention; includes frozen front, trained FT2/norm and complete head"
+}

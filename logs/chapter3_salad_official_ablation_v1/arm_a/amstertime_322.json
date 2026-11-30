@@ -1,0 +1,60 @@
+{
+  "queries": 2462,
+  "counts": [
+    1424,
+    1947,
+    2067,
+    2146
+  ],
+  "recall": [
+    57.8391551584078,
+    79.08204711616573,
+    83.95613322502031,
+    87.16490658001625
+  ],
+  "dimension": 8448,
+  "resolution": 322,
+  "old_to_new": {
+    "queries": 1231,
+    "counts": [
+      716,
+      969,
+      1028,
+      1067
+    ],
+    "recall": [
+      58.16409423233144,
+      78.71649065800163,
+      83.5093419983753,
+      86.67749796913078
+    ],
+    "dimension": 8448,
+    "resolution": 322
+  },
+  "new_to_old": {
+    "queries": 1231,
+    "counts": [
+      708,
+      978,
+      1039,
+      1079
+    ],
+    "recall": [
+      57.51421608448416,
+      79.44760357432982,
+      84.40292445166531,
+      87.6523151909017
+    ],
+    "dimension": 8448,
+    "resolution": 322
+  },
+  "directions_share_physical_pairs": true,
+  "protocol": {
+    "name": "AmsterTime official paired cross-domain retrieval, both directions",
+    "source_csv": "/home/wt/workspace/OpenVPRLab/datasets/amstertime/raw_data/extracted/image_pairs.csv",
+    "source_url": "https://github.com/seyrankhademi/AmsterTime/blob/master/amstertime/eval.py",
+    "positive_definition": "Exactly the old_num/new_num pair provided by each official CSV row",
+    "primary": "Combined old->new and new->old (2462 directional queries); also report each1231-query direction",
+    "reverse_ground_truth": "CSV rows define a bijection; index i paired with i in the oppositely ordered gallery"
+  }
+}

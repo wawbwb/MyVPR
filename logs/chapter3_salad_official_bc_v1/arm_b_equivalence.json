@@ -1,0 +1,28 @@
+{
+  "None": {
+    "direct_loss": 1.7644531726837158,
+    "cached_loss": 1.7644531726837158,
+    "relative_gradient_L2": 4.582558913706576e-08,
+    "max_abs_gradient_error": 1.3969838619232178e-09,
+    "positive_pairs": 24,
+    "negative_pairs": 32,
+    "ms": 1.7644531726837158,
+    "ortho": null,
+    "ortho_weight": 0.0,
+    "weighted_ortho": 0.0,
+    "replay_max_abs": 0.0
+  },
+  "torch.bfloat16": {
+    "direct_loss": 1.7640514373779297,
+    "cached_loss": 1.7640514373779297,
+    "relative_gradient_L2": 0.00278999672250389,
+    "max_abs_gradient_error": 0.0001220703125,
+    "positive_pairs": 24,
+    "negative_pairs": 32,
+    "ms": 1.7640514373779297,
+    "ortho": null,
+    "ortho_weight": 0.0,
+    "weighted_ortho": 0.0,
+    "replay_max_abs": 0.0
+  }
+}

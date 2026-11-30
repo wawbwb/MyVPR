@@ -1,0 +1,38 @@
+{
+  "salad_base": {
+    "official_GT_all2760_hit_arrays_equal": true,
+    "counts": [
+      1874,
+      2278,
+      2398,
+      2493
+    ]
+  },
+  "arm_b": {
+    "official_GT_all2760_hit_arrays_equal": true,
+    "counts": [
+      2006,
+      2400,
+      2516,
+      2580
+    ]
+  },
+  "arm_a_spclf": {
+    "official_GT_all2760_hit_arrays_equal": true,
+    "counts": [
+      1914,
+      2324,
+      2439,
+      2516
+    ]
+  },
+  "arm_b_f128": {
+    "official_GT_all2760_hit_arrays_equal": true,
+    "counts": [
+      1829,
+      2223,
+      2354,
+      2463
+    ]
+  }
+}

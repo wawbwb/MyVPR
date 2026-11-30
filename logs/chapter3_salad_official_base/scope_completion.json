@@ -1,0 +1,14 @@
+{
+  "completed": [
+    "salad_base"
+  ],
+  "epochs": 4,
+  "steps": 4168,
+  "evaluated": [
+    "pitts-test",
+    "msls-val"
+  ],
+  "skipped": [
+    "pitts-val"
+  ]
+}

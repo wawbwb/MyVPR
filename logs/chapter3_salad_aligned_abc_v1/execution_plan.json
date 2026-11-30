@@ -1,0 +1,31 @@
+{
+  "phase1": [
+    "arm_a_cbclf",
+    "arm_b_ema768_decoupled_x2",
+    "arm_c1_adaptive_dustbin"
+  ],
+  "phase2": [
+    "arm_c2_cproto",
+    "arm_b_ema768_decoupled_x1"
+  ],
+  "baseline": "logs/chapter3_salad_official_aligned_v1/base_aligned",
+  "updates_per_arm": 4168,
+  "epochs_per_arm": 4,
+  "micro_images": 60,
+  "train_precision": "BF16",
+  "new_training_runs_only": 5,
+  "public_tests": [
+    "pitts-test",
+    "msls-val",
+    "nordland-salad"
+  ],
+  "only_final_epoch_evaluated": true,
+  "no_hashes": true,
+  "fresh_aligned_seed42_initialization_each_arm": true,
+  "memory_policy": "User requested start with currently6.8GiB free; fixedmicro60 full-batch smoke/formal training require6.5GiB free. No training hyperparameter or microbatch changes.",
+  "phase1_report_required_before_phase2": true,
+  "stop_after_fifth_arm": true,
+  "A_gamma": 0.1,
+  "A_gamma_explicit_user_approval": true,
+  "formal_start_free_GiB": 6.5
+}

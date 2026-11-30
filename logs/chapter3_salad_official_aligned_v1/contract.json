@@ -1,0 +1,42 @@
+{
+  "arms": [
+    "base_aligned"
+  ],
+  "seed": 42,
+  "epochs": 4,
+  "places": 62514,
+  "steps": 4168,
+  "batch_places": 60,
+  "views": 4,
+  "micro_images": 60,
+  "precision": "BF16",
+  "drop_last": false,
+  "train_resolution": 224,
+  "eval_resolution": 322,
+  "lr": 6e-05,
+  "wd": 9.5e-09,
+  "warmup": 0,
+  "clip": null,
+  "lr_schedule": "torch LinearLR(start_factor1,end_factor.2,total_iters4000), optimizer.step then scheduler.step",
+  "loss": "Official MS alpha1 beta50 base0 + cosine miner epsilon.1; no GPS mask",
+  "augmentation": "Resize224 bilinear -> RandAugment(num_ops3,magnitude9,num_magnitude_bins31,bilinear,fillNone) -> ToTensor -> ImageNetNormalize",
+  "aggregator": "Downloaded original upstream SALAD implementation; same exact seeded parameters as legacy at initialization",
+  "rng": "Full CPU/CUDA/Python/NumPy snapshot per micro; restore before pass2; restore global post-pass1 RNG afterward; dropout masks checked exactly",
+  "remaining_differences_from_official": [
+    "BF16 two-pass micro60 GradCache instead of direct FP16 full-batch training",
+    "Retain legacy deterministic place/view/augmentation sampling for matched control; official dataframe/worker RNG stream is not bitwise reproduced",
+    "Seed42 and final-only checkpoint evaluation imposed by user; official main.py does not fix seed and monitors intermediate validation"
+  ],
+  "no_hashes": true,
+  "no_extra_runs": true,
+  "evaluation_sets": [
+    "pitts-test",
+    "msls-val",
+    "nordland-salad"
+  ],
+  "history_read_only": [
+    "/home/wt/workspace/OpenVPRLab/logs/chapter3_salad_official_base",
+    "/home/wt/workspace/OpenVPRLab/logs/chapter3_salad_official_bc_v1",
+    "/home/wt/workspace/OpenVPRLab/logs/chapter3_salad_official_spclf_f128_v1"
+  ]
+}

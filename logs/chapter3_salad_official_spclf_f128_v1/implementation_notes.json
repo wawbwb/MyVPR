@@ -1,0 +1,12 @@
+{
+  "initial_SALAD_source": "The read-only baseline directory contains no standalone initial-SALAD checkpoint. Recreate the exact saved baseline constructor with seed42 and its original Meta load/initialization order; verify all common DINO/SALAD tensors elementwise against this baseline constructor for both new arms. Historical initial-tensor audit uses the same deterministic reconstruction. Do not claim a nonexistent init checkpoint was loaded.",
+  "sampling_source": "Copy unchanged baseline schedule.json and place_ids; same EpochBatches SeedSequence([42,epoch,place_id]) per-place view/RandAugment RNG. Same main dropout RNG restored after added-module construction.",
+  "initialization_difference": "SP-CLF is intentionally non-identity per requested weights; F128 identity must be exact in FP32.",
+  "Nordland_direction": "Main: local queries=Winter DB, local database=Summer queries every10frames, +/-1. Legacy appendix: original local database=Summer DB/local queries=Winter queries, author pseudoUTM25m unchanged.",
+  "no_hashes": true,
+  "training_arms": [
+    "arm_a_spclf",
+    "arm_b_f128"
+  ],
+  "no_extra_training": true
+}

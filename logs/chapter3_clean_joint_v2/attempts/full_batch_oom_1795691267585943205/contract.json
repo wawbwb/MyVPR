@@ -1,0 +1,50 @@
+{
+  "sources": {
+    "src/models/clean_joint_vpr_v2.py": "520f990c49d80f255ad803bb62ea4973cf6052660078d6171326ef916835b7e2",
+    "src/models/clean_joint_vpr.py": "5bd82ec84c5cf9638dedb7fd0f084efb968a3955497baa03728d817b07a36b27",
+    "src/models/conditional_complement.py": "77429c19b57c709c00d90a28f3bea65ab175d7dff2023f25c7ccbefbef316c70",
+    "src/models/hcen_ablation.py": "3c3dd0ce6da718293aa9fd5d93435bff5806a3067487c23443417783248ec52a",
+    "src/models/hcen_vpr.py": "e118e907dd61369eb0246ab290d40599614e67f64548f733e02b36b68523e570",
+    "scripts/train_clean_joint_v2.py": "1bcdee0200c19667d574751d4539c6647a99ff94d2388f2b689f50aca63b2f99",
+    "scripts/clean_joint_v2_mining.py": "32b900c81ea02306cc6051fa5af1f094a70dc9f97704f10045df9aab6fcdd5bf",
+    "scripts/clean_joint_v2_batches.py": "090bc7f5872b1bd1c1d995d7ee58f01b7d83b4eddb205346f4fbca3d61ba1c84",
+    "scripts/clean_joint_v2_eval.py": "a6f261d96d3eb2495f7029db1ea2a28d0648238fda0ba4b1cad800ae4d904d59",
+    "scripts/run_clean_joint_v2.py": "0c212b828d54d3301759334c215b42affe2ad197fdfed85a418269e30592acf4",
+    "scripts/train_light_abc_vpr.py": "532efb0d862a59d64b14d94525810971484ecf82f3157b2b7b3d22e0c6a331a8",
+    "scripts/train_light_abc_v3.py": "71d1ed4187a213e73a2647f5f564797bf27330eaf6e778752869ff1c016ad54e",
+    "scripts/check_clean_joint_v2.py": "0545085e5f4752bee6c9948bfbc00f44fa1a830ca0bcd631f2d2f45487e74f77",
+    "scripts/clean_joint_v2_history.py": "9fe830905378c2ec7c30e529a9e7b47c818b0fce1abc2680a00c6d9ba1a4754d",
+    "scripts/check_clean_joint_v2_protocol.py": "227f49f22537a4c1df77ddb22143bb6da15470fc1d4c871135baac066832dccf",
+    "scripts/train_clean_joint.py": "fd013b635d87eade6176835f332d116ad185defabe76d62dd9fa5b1996e6cd08",
+    "scripts/clean_joint_mining.py": "ef18821679cc1d0877e3f1fa777e8a45cb2b7f5fa089d6439b93240e13376d18",
+    "src/models/official_boq.py": "44dc31be32042747cc402b707c8fe7b69c1ffdd43b0c8fa9ea235cfc4080af3e"
+  },
+  "steps": 1536,
+  "schedule_sha256": "df921ae5dab61ab9cb375ab3a4fd0686cceeb78befd76c518b168c11edc25dfe",
+  "regimes": [
+    "static",
+    "balanced_online"
+  ],
+  "pilot_seed": 42,
+  "driver": "AB seed42",
+  "base_queue": "seed42 permutation, rotate3072 per block; shuffle covered3072 within block",
+  "extras": "two new weighted anchors plus their two first unoccupied legal rivals",
+  "temperature": 0.25,
+  "refresh": 256,
+  "loss": "MS+.50KL+.08anchor AB; MS+.50KL+.20anchor ABC; half each",
+  "model": "radial rho.025,slope.20;half tanh logits;shared DRA;STE.10",
+  "optimizer": {
+    "rates": [
+      0.00025,
+      0.0005,
+      0.0004
+    ],
+    "wd": 0.001,
+    "clip": 1.0,
+    "ema": 0.995,
+    "warmup": 0.05,
+    "final_fraction": 0.2
+  },
+  "error_set": "BoQ OR corresponding independent AB R@1 error, diagnostic only",
+  "formal": "shared AB42 driver; online+EMA; no seed or EMA selection"
+}

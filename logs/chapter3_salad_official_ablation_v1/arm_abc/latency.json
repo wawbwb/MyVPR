@@ -1,0 +1,9 @@
+{
+  "ms_mean": 19.516480255126954,
+  "ms_median": 19.207680702209473,
+  "batch": 1,
+  "precision": "fp32",
+  "resolution": 322,
+  "repeats": 50,
+  "shared_GPU": true
+}

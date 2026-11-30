@@ -1,0 +1,64 @@
+{
+  "config": {
+    "train_places": 4096,
+    "monitor_places": 128,
+    "steps": 1536,
+    "batch_places": 16,
+    "refresh": 256,
+    "active_places": 4096,
+    "patch_cap": 0.035,
+    "budget": 0.022,
+    "b_local": 0.02,
+    "anchor": 0.05,
+    "keep": 0.03,
+    "ema": 0.995,
+    "seed": 42113,
+    "score_temperature": 0.5,
+    "region_alpha": 0.35,
+    "budget20": 0.009,
+    "focal_error": 4,
+    "focal_safe": 4,
+    "native_grids": [
+      20,
+      23
+    ],
+    "c_ramp": 0.2,
+    "gain": 0.25,
+    "pilot_steps": 512,
+    "microbatch": 8,
+    "c_error_threshold": 0.005,
+    "c_fix_threshold": 0.002,
+    "c_preserve_tolerance": 0.0015
+  },
+  "arms": {
+    "a42": [
+      "a",
+      42
+    ],
+    "ab42": [
+      "ab",
+      42
+    ],
+    "abc42": [
+      "abc",
+      42
+    ],
+    "abc43": [
+      "abc",
+      43
+    ],
+    "abc44": [
+      "abc",
+      44
+    ]
+  },
+  "code": "7c00b4eccac611f13683c776bbb7c36db8ca1869874609910c750018db7a35ce",
+  "rates": [
+    0.0002,
+    0.0005,
+    0.00025
+  ],
+  "run_steps": 3,
+  "phase": "smoke",
+  "cache_contract": "c373aa293d1e1a8247a3cfb310c59a5f96ce17178230f558e4c3c87cfb38f269"
+}
