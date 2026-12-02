@@ -33,3 +33,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+
+# All local tar variants
+*.tar*
