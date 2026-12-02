@@ -1,5 +1,4 @@
 scripts/run_clip_token_drop.sh text eol=lf
-scripts/run_pairvpr_cls.sh text eol=lf
 scripts/run_dynamic_invariance.sh text eol=lf
 scripts/run_dynamic_challenge.sh text eol=lf
 scripts/run_dynamic_challenge_v2.sh text eol=lf
@@ -12,11 +11,4 @@ scripts/run_slgd_hard_audit.sh text eol=lf
 scripts/run_slgd_layers.sh text eol=lf
 scripts/run_slgd_mid_screen.sh text eol=lf
 scripts/run_slgd_decomposition.sh text eol=lf
-scripts/run_hcen_vpr.sh text eol=lf
-scripts/run_hcen_aux_ablation.sh text eol=lf
-scripts/run_hcen_multiseed.sh text eol=lf
-scripts/run_hcen_plain_base.sh text eol=lf
-scripts/run_hcen_plain_multiseed.sh text eol=lf
-scripts/run_hcen_module_ablation.sh text eol=lf
-scripts/run_hcen_followup.sh text eol=lf
 scripts/run_conv_fusion_controls.sh text eol=lf

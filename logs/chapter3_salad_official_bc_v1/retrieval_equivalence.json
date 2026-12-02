@@ -1,7 +1,0 @@
-{
-  "exact_top20_equal": true,
-  "all_hits_equal": true,
-  "query_block": 32,
-  "gallery_block": 512,
-  "no_hashes": true
-}

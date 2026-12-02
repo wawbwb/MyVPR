@@ -1,2 +1,0 @@
-import experiment
-experiment.main()

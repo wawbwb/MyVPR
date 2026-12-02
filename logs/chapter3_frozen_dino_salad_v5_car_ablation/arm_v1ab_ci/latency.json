@@ -1,8 +1,0 @@
-{
-  "ms_mean": 34.245829010009764,
-  "ms_median": 33.736703872680664,
-  "precision": "fp32",
-  "batch": 1,
-  "repeats": 50,
-  "caveat": "Shared GPU timings include contention; includes all12 frozen DINO blocks/norm and complete trained head"
-}

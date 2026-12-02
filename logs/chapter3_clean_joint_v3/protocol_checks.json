@@ -1,9 +1,0 @@
-{
-  "passed": true,
-  "loss_matches_v2": true,
-  "loss_gradients_finite": true,
-  "allocation_max_error": 7.316920402899996e-08,
-  "hybrid_rules_verified": true,
-  "a_gate_rejects_weak_boundary": true,
-  "hash_checks": false
-}

@@ -1,6 +1,0 @@
-{
-  "cache_contract": "c373aa293d1e1a8247a3cfb310c59a5f96ce17178230f558e4c3c87cfb38f269",
-  "official_hash": "65b2f12e991fc16e42201d9e1bba3976885b0424a494e87293e46e697c8e1aa6",
-  "microbatch": 8,
-  "precision": "fp16 maps -> fp32 BoQ"
-}

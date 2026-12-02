@@ -1,72 +1,18 @@
-
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-
-# Jupyter Notebook
-.ipynb_checkpoints
-notebooks/.ipynb_checkpoints
-
-# Ignore everything in data folder except specific subdirectories
+# Local research materials and runtime outputs
+doc/
+docs/
+logs/
+tmp/
+datasets/
+.cache/
+.vscode/
 data/train/*
 data/val/*
 !data/train/.gitkeep
 !data/val/.gitkeep
+config/data/config.yaml
 
-docs/
-
-# Logs
-logs/
-
-# VS Code
-.vscode/
-
-# Cache files
-.cache/
-
-# Ignore the data config file changes
-config/data/config.yaml 
-
-datasets/
-
-# Experiment artifacts stay local. Keep authored root documentation in Git.
-# Do not force-add raw report directories: publish curated findings as Markdown.
-/doc/*
-!/doc/*.md
-# Required by frozen Pair-VPR loaders; retain this complete provenance bundle.
-!/doc/pairvpr_official_paired_audit_v1/
-
-# Curated historical findings only; raw run directories remain ignored.
-!/doc/历史实验归档/
-/doc/历史实验归档/**
-!/doc/历史实验归档/*.md
-!/doc/历史实验归档/*指标.json
-!/doc/历史实验归档/清理计划.json
-!/doc/历史实验归档/清理清单.json
-!/doc/历史实验归档/清理回执.json
-!/doc/历史实验归档/**/
-!/doc/历史实验归档/**/*.md
-!/doc/历史实验归档/二次整理*.json
-
-# Authored innovation notes are versioned; evidence ZIPs and private PDFs are local.
-!/doc/创新点1/
-/doc/创新点1/*
-!/doc/创新点1/*.md
-!/doc/创新点1/说明/
-!/doc/创新点1/说明/*.md
-!/doc/创新点2/
-/doc/创新点2/*
-!/doc/创新点2/*.md
-!/doc/创新点2/说明/
-/doc/创新点2/说明/*
-!/doc/创新点2/说明/*.md
-!/doc/创新点2/证据包/
-/doc/创新点2/证据包/*
-!/doc/创新点2/证据包/README.md
-
-# Source-only experiment migration: runtime state and heavy artifacts remain local.
+# Model, feature and archive files
 *.pt
 *.pth
 *.ckpt
@@ -74,26 +20,16 @@ datasets/
 *.onnx
 *.npz
 *.npy
+*.tar
+*.tar.gz
+*.zip
+*.part
+*.partial
+*.tmp
 *.lock
-!/logs/
-/logs/**
-!/logs/**/
-!/logs/**/*.py
-!/logs/**/*.md
-!/logs/**/*.yaml
-!/logs/**/*.yml
-!/logs/**/contract.json
-!/logs/**/protocol_plan.json
-!/logs/**/execution_plan.json
-!/logs/**/initialization.json
-!/logs/**/a_spec_resolution.json
-!/logs/**/complete.json
-!/logs/**/latency.json
-!/logs/**/*_322.json
-!/logs/chapter3_salad_official_spclf_f128_v1/official_nordland/Nordland_*.npy
-# Compact baseline query evidence needed by paired comparisons, not feature banks.
-!/logs/chapter3_salad_official_base/salad_base/*_322.npz
-!/logs/chapter3_salad_official_spclf_f128_v1/salad_base/*_322.npz
-!/logs/chapter3_salad_official_aligned_v1/base_aligned/*_322.npz
-# Existing frozen Pair-VPR provenance bundle remains preserved in cloud history.
-!/doc/pairvpr_official_paired_audit_v1/predictions.npz
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
